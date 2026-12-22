@@ -123,8 +123,8 @@ flowchart LR
 Install [Node.js 18+](https://nodejs.org), then:
 
 ```powershell
-git clone https://github.com/Anveshpavuluri7/phone-dock.git
-cd phone-dock\desktop
+git clone https://github.com/Anveshpavuluri7/Phone-dock.git
+cd Phone-dock\desktop
 npm install
 cd ..
 .\start-windows.bat
