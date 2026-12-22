@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Dock — Designer</title>
+<link rel="stylesheet" href="/panel/panel.css">
+<link rel="stylesheet" href="/designer/designer.css">
+</head>
+<body class="designer">
+  <header id="top">
+    <div class="brand">📱 <b>Phone Dock</b></div>
+    <nav id="tabs">
+      <button data-tab="layout" class="on">Layout</button>
+      <button data-tab="actions">Actions</button>
+      <button data-tab="rules">Rules & Webhooks</button>
+      <button data-tab="devices">Devices <span id="devBadge" class="badge"></span></button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+    <div class="top-right">
+      <label class="sync"><input type="checkbox" id="liveSync" checked> Live sync</label>
+      <button id="pushBtn" class="btn primary" style="display:none">Send to phone</button>
+      <span id="saveState" class="muted"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- LAYOUT -->
+    <section id="tab-layout" class="tab on">
+      <aside id="palette"></aside>
+      <div id="center">
+        <div id="pagebar"></div>
+        <div id="stage"><div id="screen"></div></div>
+        <div id="canvasHint" class="muted small">Drag to move · drag the corner to resize · Delete key removes · Ctrl+D duplicates</div>
+      </div>
+      <aside id="inspector"></aside>
+    </section>
+
+    <!-- ACTIONS -->
+    <section id="tab-actions" class="tab"><div class="page-wrap" id="actionsView"></div></section>
+
+    <!-- RULES -->
+    <section id="tab-rules" class="tab"><div class="page-wrap" id="rulesView"></div></section>
+
+    <!-- DEVICES -->
+    <section id="tab-devices" class="tab"><div class="page-wrap" id="devicesView"></div></section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab"><div class="page-wrap" id="settingsView"></div></section>
+  </main>
+  <div id="toast"></div>
+
+  <script src="/panel/widgets.js"></script>
+  <script src="/designer/designer.js"></script>
+</body>
+</html>

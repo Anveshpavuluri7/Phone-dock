@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The companion runs on your own computer/LAN over plain ws:// (USB via adb
+     reverse, or your Wi-Fi). Pairing tokens keep other devices out. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

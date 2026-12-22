@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>Phone Dock</title>
+</head>
+<body>
+  <div id="pages"></div>
+  <div id="dots"></div>
+  <div id="status" class="off" title="Disconnected"></div>
+  <div id="alerts"></div>
+  <div id="toast"></div>
+  <div id="menu"></div>
+  <div id="setup"></div>
+  <script>
+  /* Loader: in the Android app, run the newest panel code the computer sent
+     (saved in localStorage) so UI updates don't need an app reinstall.
+     Falls back to the copy bundled in the app if there is none or it fails. */
+  (function () {
+    var code = null;
+    if (location.protocol === 'file:') {
+      try { code = JSON.parse(localStorage.getItem('pd.code') || 'null'); } catch (e) {}
+    }
+    if (code && code.css && code.widgets && code.panel) {
+      try {
+        var st = document.createElement('style'); st.textContent = code.css; document.head.appendChild(st);
+        window.PD_CODE_HASH = code.hash;
+        (0, eval)(code.widgets);
+        (0, eval)(code.panel);
+        return;
+      } catch (e) {
+        localStorage.removeItem('pd.code');
+        location.reload();
+        return;
+      }
+    }
+    window.PD_CODE_HASH = 'bundled';
+    document.write('<link rel="stylesheet" href="panel.css"><script src="widgets.js"><\/script><script src="panel.js"><\/script>');
+  })();
+  </script>
+</body>
+</html>

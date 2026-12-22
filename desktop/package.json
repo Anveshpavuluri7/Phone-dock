@@ -1,0 +1,22 @@
+{
+  "name": "phonedock-companion",
+  "version": "1.0.0",
+  "description": "Phone Dock desktop companion: design a desk panel on your computer and run it on an old Android phone over USB or Wi-Fi. Fully local.",
+  "main": "src/server.js",
+  "bin": {
+    "phonedock": "bin/phonedock.js"
+  },
+  "scripts": {
+    "start": "node bin/phonedock.js",
+    "dev": "node bin/phonedock.js --no-open",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "systeminformation": "^5.23.0",
+    "ws": "^8.18.0"
+  }
+}
